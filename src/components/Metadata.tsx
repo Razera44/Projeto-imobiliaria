@@ -11,6 +11,14 @@ export default function Metadata() {
       const p = client
         .getQueryData<Property[]>(["properties"])
         ?.find((p) => pathname === "/imoveis/" + p.slug);
+      if (
+        pathname.startsWith("/imoveis/") &&
+        !p &&
+        !["success", "error"].includes(
+          client.getQueryState(["properties"])?.status ?? "",
+        )
+      )
+        return;
       updateMetadata(pathname, search, p);
     };
     sync();

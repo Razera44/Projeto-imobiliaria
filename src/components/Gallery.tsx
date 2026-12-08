@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Expand, ChevronLeft, ChevronRight } from "lucide-react";
-import { Dialog } from "./UI";
-import { photo, type Property } from "../domain/model";
+import { Dialog, Picture } from "./UI";
+import type { Property } from "../domain/model";
 function Carousel({
   p,
   full,
@@ -14,7 +14,11 @@ function Carousel({
   start?: number;
   onExpand?: (i: number) => void;
 }) {
-  const [ref, api] = useEmblaCarousel({ loop: true, startIndex: start });
+  const [ref, api] = useEmblaCarousel({
+    loop: true,
+    startIndex: start,
+    breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
+  });
   const [index, set] = useState(start);
   const sync = useCallback(() => {
     if (api) set(api.selectedScrollSnap());
@@ -27,7 +31,11 @@ function Carousel({
   }, [api, sync]);
   const focus = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (full) focus.current?.focus();
+    if (!full) return;
+    const frame = requestAnimationFrame(() =>
+      focus.current?.focus({ preventScroll: true }),
+    );
+    return () => cancelAnimationFrame(frame);
   }, [full]);
   const multi = p.images.length > 1;
   return (
@@ -37,22 +45,29 @@ function Carousel({
       tabIndex={0}
       role="region"
       aria-label="Galeria de fotos"
-      onKeyDown={(e) => {
-        if (e.key === "ArrowRight") api?.scrollNext();
-        if (e.key === "ArrowLeft") api?.scrollPrev();
+      aria-roledescription="carrossel"
+      onKeyDown={(event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        if (event.key === "ArrowRight") api?.scrollNext();
+        else api?.scrollPrev();
       }}
     >
       <div className="gallery-main">
         <div className="embla" ref={ref}>
           <div className="embla-track">
             {p.images.map((id, i) => (
-              <div key={id}>
-                <img
-                  loading={i ? "lazy" : "eager"}
-                  src={photo(id)}
+              <div key={`${id}-${i}`} aria-hidden={i !== index}>
+                <Picture
+                  id={id}
                   alt={p.title + ", fotografia ilustrativa " + (i + 1)}
-                  width="1200"
-                  height="800"
+                  loading={i === index ? "eager" : "lazy"}
+                  fetchPriority={i === 0 && !full ? "high" : "auto"}
+                  sizes={
+                    full
+                      ? "(max-width:780px) 94vw, min(96vw, 1250px)"
+                      : "(max-width:780px) 90vw, 60vw"
+                  }
                 />
               </div>
             ))}
@@ -67,8 +82,13 @@ function Carousel({
               <ChevronLeft />
             </button>
           )}
-          <span aria-live="polite">
-            {index + 1} / {p.images.length}
+          <span aria-live="polite" aria-atomic="true">
+            <span aria-hidden="true">
+              {index + 1} / {p.images.length}
+            </span>
+            <span className="sr-only">
+              Foto {index + 1} de {p.images.length}
+            </span>
           </span>
           {multi && (
             <button aria-label="Próxima foto" onClick={() => api?.scrollNext()}>
@@ -88,12 +108,12 @@ function Carousel({
       <div className="thumbs">
         {p.images.map((id, i) => (
           <button
-            key={id}
+            key={`${id}-${i}`}
             aria-label={"Mostrar foto " + (i + 1)}
             aria-pressed={i === index}
             onClick={() => api?.scrollTo(i)}
           >
-            <img src={photo(id, 640)} alt="" />
+            <Picture id={id} sizes="72px" alt="" />
           </button>
         ))}
       </div>

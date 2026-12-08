@@ -11,11 +11,15 @@ import App from "./App";
 const client = new QueryClient();
 const root = document.getElementById("root")!;
 const seed = document.getElementById("initial-catalog");
-if (seed && location.pathname === "/") {
-  const parsed = propertyDTO
-    .array()
-    .safeParse(JSON.parse(seed.textContent || "[]"));
-  if (parsed.success) client.setQueryData(["properties"], parsed.data);
+if (seed) {
+  try {
+    const parsed = propertyDTO
+      .array()
+      .safeParse(JSON.parse(seed.textContent || "[]"));
+    if (parsed.success) client.setQueryData(["properties"], parsed.data);
+  } catch {
+    seed.remove();
+  }
 }
 const app = (
   <React.StrictMode>
@@ -27,5 +31,5 @@ const app = (
   </React.StrictMode>
 );
 
-if (seed && location.pathname === "/") hydrateRoot(root, app);
+if (client.getQueryData(["properties"])) hydrateRoot(root, app);
 else createRoot(root).render(app);

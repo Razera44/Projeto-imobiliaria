@@ -26,6 +26,7 @@ function PropertyDetail({ p, all }: { p: Property; all: Property[] }) {
     [notice, say] = useState("");
   const { compare, toggle } = useSelection();
   const selected = compare.includes(p.slug);
+  const available = p.status === "Disponível";
   const score = (x: Property) =>
     Number(x.location.district === p.location.district) * 3 +
     Number(x.category === p.category) * 2 +
@@ -94,10 +95,7 @@ function PropertyDetail({ p, all }: { p: Property; all: Property[] }) {
           <DeferredMap property={p} />
         </div>
         <aside className="offer-panel">
-          <span
-            className="availability"
-            data-available={p.status === "Disponível"}
-          >
+          <span className="availability" data-available={available}>
             {p.status}
           </span>
           <p className="offer-label">
@@ -121,7 +119,7 @@ function PropertyDetail({ p, all }: { p: Property; all: Property[] }) {
           </dl>
           <button
             className="primary"
-            disabled={p.status !== "Disponível"}
+            disabled={!available}
             onClick={() => set("Agendar visita")}
           >
             Agendar visita <ArrowUpRight size={16} />
@@ -184,10 +182,11 @@ function PropertyDetail({ p, all }: { p: Property; all: Property[] }) {
         </strong>
         <button
           className="primary"
-          onClick={() => set("Agendar visita")}
-          disabled={p.status !== "Disponível"}
+          onClick={() =>
+            set(available ? "Agendar visita" : "Solicitar informações")
+          }
         >
-          Agendar visita
+          {available ? "Agendar visita" : "Solicitar informações"}
         </button>
       </div>
       {action && (

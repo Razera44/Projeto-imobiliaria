@@ -37,7 +37,7 @@ export function Header() {
             ))}
           </nav>
           <div className="header-actions">
-            <Link
+            <NavLink
               className="head-fav"
               to="/favoritos"
               title="Favoritos"
@@ -46,13 +46,15 @@ export function Header() {
               <Heart size={18} />
               <span>Favoritos</span>
               {n > 0 && <b>{n}</b>}
-            </Link>
-            <Link className="contact-btn" to="/contato">
+            </NavLink>
+            <NavLink className="contact-btn" to="/contato">
               Fale conosco <ArrowUpRight size={16} />
-            </Link>
+            </NavLink>
             <button
+              type="button"
               className="menu-btn"
               aria-label="Abrir menu"
+              aria-haspopup="dialog"
               onClick={() => set(true)}
             >
               <Menu />
@@ -62,17 +64,17 @@ export function Header() {
       </header>
       {menu && (
         <Dialog title="Menu" close={() => set(false)}>
-          <nav className="menu-links">
+          <nav className="menu-links" aria-label="Navegação móvel">
             {[
               ...nav,
               ["Favoritos", "/favoritos"],
               ["Comparar", "/comparar"],
               ["Fale conosco", "/contato"],
             ].map(([l, h]) => (
-              <Link key={h} onClick={() => set(false)} to={h}>
+              <NavLink key={h} onClick={() => set(false)} to={h}>
                 {l}
                 <ArrowUpRight size={16} />
-              </Link>
+              </NavLink>
             ))}
           </nav>
         </Dialog>

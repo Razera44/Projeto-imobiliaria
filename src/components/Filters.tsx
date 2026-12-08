@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { amenities, categories, regions } from "../domain/config";
 import { Dialog } from "./UI";
-export const labels: Record<string, string> = {
+export const labels = {
   negocio: "Finalidade",
   cidade: "Cidade",
   bairro: "Bairro",
@@ -14,7 +14,19 @@ export const labels: Record<string, string> = {
   banheiros: "Banheiros",
   vagas: "Vagas",
   item: "Característica",
-};
+} as const;
+
+export function isFilter(key: string): key is keyof typeof labels {
+  return Object.hasOwn(labels, key);
+}
+
+export function clearFilters(params: URLSearchParams) {
+  const next = new URLSearchParams(params);
+  for (const key of Object.keys(labels)) next.delete(key);
+  next.delete("pagina");
+  return next;
+}
+
 export default function Filters({
   initial,
   close,
@@ -70,6 +82,9 @@ export default function Filters({
                     onChange={(e) => change(k, e.target.value)}
                   >
                     <option value="">Qualquer</option>
+                    {q.has(k) && !choices[k].includes(q.get(k) ?? "") && (
+                      <option>{q.get(k)}</option>
+                    )}
                     {choices[k].map((c) => (
                       <option key={c}>{c}</option>
                     ))}
@@ -78,6 +93,13 @@ export default function Filters({
                   <input
                     min="0"
                     type="number"
+                    step={
+                      k === "min" || k === "max"
+                        ? "0.01"
+                        : k.startsWith("area")
+                          ? "any"
+                          : "1"
+                    }
                     placeholder="Sem limite"
                     value={q.get(k) || ""}
                     onChange={(e) => change(k, e.target.value)}
@@ -109,9 +131,18 @@ export default function Filters({
         {invalid && (
           <p role="alert">O máximo precisa ser maior ou igual ao mínimo.</p>
         )}
-        <button className="primary" disabled={invalid}>
-          Aplicar filtros
-        </button>
+        <div className="catalog-filter-actions">
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => set(clearFilters(q))}
+          >
+            Limpar seleção
+          </button>
+          <button type="submit" className="primary" disabled={invalid}>
+            Aplicar filtros
+          </button>
+        </div>
       </form>
     </Dialog>
   );

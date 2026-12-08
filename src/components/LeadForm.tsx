@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "react-router-dom";
@@ -16,6 +16,11 @@ export default function LeadForm({
   const [done, set] = useState(false),
     [failure, setFailure] = useState("");
   const active = useRef<AbortController | null>(null);
+  const formId = useId();
+  const successTitle = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (done) successTitle.current?.focus();
+  }, [done]);
   useEffect(() => () => active.current?.abort(), []);
   const {
     register,
@@ -30,20 +35,22 @@ export default function LeadForm({
   });
   const err = (k: keyof Lead) =>
     errors[k] ? (
-      <small id={"err-" + k} role="alert">
+      <small id={`${formId}-${k}`} role="alert">
         {errors[k]?.message}
       </small>
     ) : null;
   const field = (k: keyof Lead) => ({
     ...register(k),
     "aria-invalid": !!errors[k],
-    "aria-describedby": errors[k] ? "err-" + k : undefined,
+    "aria-describedby": errors[k] ? `${formId}-${k}` : undefined,
   });
   if (done)
     return (
       <div className="success" role="status">
         <Check />
-        <h3>Simulação concluída</h3>
+        <h3 ref={successTitle} tabIndex={-1}>
+          Simulação concluída
+        </h3>
         <p>
           Seus dados não foram enviados nem armazenados. Nenhuma visita foi
           confirmada.
@@ -63,6 +70,7 @@ export default function LeadForm({
     <form
       noValidate
       className="lead"
+      aria-busy={isSubmitting}
       onSubmit={handleSubmit(async (values) => {
         if (active.current) return;
         const ctrl = new AbortController();

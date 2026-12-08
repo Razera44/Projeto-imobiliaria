@@ -1,4 +1,10 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  type ImgHTMLAttributes,
+  type ReactNode,
+} from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -52,6 +58,7 @@ export function Dialog({
   close: () => void;
   children: ReactNode;
 }) {
+  const titleId = useId();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -72,7 +79,7 @@ export function Dialog({
     <dialog
       data-lenis-prevent
       ref={ref}
-      aria-label={title}
+      aria-labelledby={titleId}
       onCancel={(e) => {
         e.preventDefault();
         close();
@@ -83,8 +90,13 @@ export function Dialog({
     >
       <div className="dialog-inner">
         <div className="row">
-          <h2>{title}</h2>
-          <button className="circle" aria-label="Fechar" onClick={close}>
+          <h2 id={titleId}>{title}</h2>
+          <button
+            type="button"
+            className="circle"
+            aria-label="Fechar"
+            onClick={close}
+          >
             <X />
           </button>
         </div>
@@ -97,15 +109,20 @@ export function Picture({
   id,
   alt,
   hero = false,
+  sizes = hero
+    ? "100vw"
+    : "(max-width:700px) 92vw, (max-width:1000px) 48vw, 30vw",
+  ...imageProps
 }: {
   id: number;
   alt: string;
   hero?: boolean;
-}) {
+  sizes?: string;
+} & Pick<
+  ImgHTMLAttributes<HTMLImageElement>,
+  "onLoad" | "onError" | "fetchPriority" | "loading"
+>) {
   const widths = hero ? [640, 1200, 1920] : [640, 1200];
-  const sizes = hero
-    ? "100vw"
-    : "(max-width:700px) 92vw, (max-width:1000px) 48vw, 30vw";
   const sources = (format: string) =>
     widths
       .map((w) => photo(id, w).replace(".webp", "." + format) + " " + w + "w")
@@ -122,6 +139,7 @@ export function Picture({
         height="800"
         loading={hero ? "eager" : "lazy"}
         fetchPriority={hero ? "high" : "auto"}
+        {...imageProps}
       />
     </picture>
   );
@@ -157,9 +175,12 @@ export function Card({ p }: { p: Property }) {
         <FavoriteButton p={p} />
       </div>
       <div className="card-info">
-        <div className="place">
-          <MapPin size={14} />
-          {p.location.district}, {p.location.city}
+        <div className="card-meta">
+          <span className="card-category">{p.category}</span>
+          <span className="place">
+            <MapPin size={14} />
+            {p.location.district}, {p.location.city}
+          </span>
         </div>
         <h3>
           <Link to={"/imoveis/" + p.slug}>{p.title}</Link>

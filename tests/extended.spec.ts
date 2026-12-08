@@ -22,6 +22,54 @@ test("lista, paginação e remoção individual", async ({ page }) => {
   await page.getByRole("button", { name: "Cidade · Barueri" }).click();
   await expect(page).toHaveURL(/tipo=Casa$/);
 });
+test("catálogo corrige parâmetros inválidos e mantém ordenação ao limpar filtros", async ({
+  page,
+}) => {
+  await page.goto(
+    "/imoveis?max=abc&vista=invalida&pagina=nan&ordem=menor&tipo=Casa",
+  );
+  await expect(page).toHaveURL(/\?ordem=menor&tipo=Casa$/);
+  await expect(page.getByLabel("Visualização em grade")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.getByRole("article").first()).toBeVisible();
+  await page.getByLabel("Visualização em lista").click();
+  await page
+    .getByRole("button", { name: "Limpar filtros", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\?ordem=menor&vista=lista$/);
+  await expect(page.locator(".toolbar")).toContainText("18 imóveis");
+  await expect(page.getByLabel("Visualização em lista")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
+test("navegação por teclado foca a ficha e restaura a posição ao voltar", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/imoveis");
+  const link = page
+    .getByRole("article")
+    .nth(4)
+    .getByRole("heading")
+    .getByRole("link");
+  await link.scrollIntoViewIfNeeded();
+  const origin = await page.evaluate(() => window.scrollY);
+  expect(origin).toBeGreaterThan(0);
+  await link.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/imoveis\/.+/);
+  await expect(page.getByRole("main")).toBeFocused();
+  await page.goBack();
+  await expect(link).toBeVisible();
+  await expect
+    .poll(async () =>
+      Math.abs((await page.evaluate(() => window.scrollY)) - origin),
+    )
+    .toBeLessThanOrEqual(5);
+});
 test("captação exige cidade e tipologia", async ({ page }) => {
   await page.goto("/anuncie-seu-imovel");
   await page.getByRole("button", { name: "Simular envio" }).click();

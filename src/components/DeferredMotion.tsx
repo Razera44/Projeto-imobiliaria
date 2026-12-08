@@ -1,21 +1,33 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 const Motion = lazy(() => import("./Motion"));
 export default function DeferredMotion() {
-  const [ready, set] = useState(false);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (
-      matchMedia(
-        "(prefers-reduced-motion:reduce), (pointer:coarse), (max-width:780px)",
-      ).matches
-    )
-      return;
-    const start = () => set(true);
-    if ("requestIdleCallback" in window) {
-      const id = requestIdleCallback(start, { timeout: 1500 });
-      return () => cancelIdleCallback(id);
-    }
-    const id = setTimeout(start, 120);
-    return () => clearTimeout(id);
+    const media = matchMedia(
+      "(prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 781px)",
+    );
+    let cancelStart: (() => void) | undefined;
+    const update = () => {
+      cancelStart?.();
+      if (!media.matches) {
+        setReady(false);
+        return;
+      }
+      const start = () => setReady(true);
+      if ("requestIdleCallback" in window) {
+        const id = requestIdleCallback(start, { timeout: 1500 });
+        cancelStart = () => cancelIdleCallback(id);
+      } else {
+        const id = setTimeout(start, 120);
+        cancelStart = () => clearTimeout(id);
+      }
+    };
+    update();
+    media.addEventListener("change", update);
+    return () => {
+      cancelStart?.();
+      media.removeEventListener("change", update);
+    };
   }, []);
   return ready ? (
     <Suspense fallback={null}>

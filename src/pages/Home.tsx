@@ -19,8 +19,13 @@ const slides = [
 ];
 export default function Home() {
   const { data, isPending, isError, refetch } = useProperties();
-  const [slide, set] = useState(0),
-    [filter, pick] = useState("Todos");
+  const [highlight, setHighlight] = useState({
+    active: 0,
+    previous: null as number | null,
+    requested: 0,
+    failed: false,
+  });
+  const [filter, pick] = useState("Todos");
   const [offset, setOffset] = useState(0);
   const picks = (data || []).filter(
     (p) =>
@@ -33,17 +38,91 @@ export default function Home() {
             Coberturas: "Cobertura",
           }[filter]),
   );
-  const s = slides[slide];
+  const { active, previous, requested, failed } = highlight;
+  const slide = slides[active];
+  function moveHighlight(step: number) {
+    setHighlight((current) => {
+      const next = (current.requested + step + slides.length) % slides.length;
+      return {
+        ...current,
+        requested: next,
+        ...(next === current.previous && {
+          active: next,
+          previous: current.active,
+        }),
+        failed: false,
+      };
+    });
+  }
+  function finishHighlight(index: number, ready: boolean) {
+    setHighlight((current) => {
+      if (current.requested !== index || current.active === index)
+        return current;
+      return ready
+        ? {
+            active: index,
+            previous: current.active,
+            requested: index,
+            failed: false,
+          }
+        : { ...current, requested: current.active, failed: true };
+    });
+  }
   return (
     <>
-      <section className="hero">
-        <div className="hero-bg" key={s.id}>
-          <Picture id={s.id} alt={s.title} hero />
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-bg">
+          {Array.from(new Set([previous, active, requested])).map((index) => {
+            if (index === null) return null;
+            const item = slides[index];
+            const layer =
+              index === active
+                ? "current"
+                : index === previous
+                  ? "previous"
+                  : "pending";
+            return (
+              <div
+                key={item.id}
+                className="hero-photo"
+                data-layer={layer}
+                data-transition={layer === "current" && previous !== null}
+                aria-hidden={layer !== "current" || undefined}
+              >
+                <Picture
+                  id={item.id}
+                  alt={item.title}
+                  hero
+                  fetchPriority={
+                    index === 0 && previous === null ? "high" : "auto"
+                  }
+                  onLoad={
+                    layer === "pending"
+                      ? async ({ currentTarget: image }) => {
+                          try {
+                            await image.decode();
+                            if (image.isConnected) finishHighlight(index, true);
+                          } catch {
+                            if (image.isConnected)
+                              finishHighlight(index, false);
+                          }
+                        }
+                      : undefined
+                  }
+                  onError={
+                    layer === "pending"
+                      ? () => finishHighlight(index, false)
+                      : undefined
+                  }
+                />
+              </div>
+            );
+          })}
         </div>
         <div className="wrap hero-content">
           <div className="hero-copy">
             <Eyebrow>Curadoria imobiliária</Eyebrow>
-            <h1>
+            <h1 id="hero-title">
               Espaços que
               <br />
               <em>inspiram vidas.</em>
@@ -61,27 +140,45 @@ export default function Home() {
           </a>
           <div className="hero-caption">
             <div className="slide-control">
-              <span>{String(slide + 1).padStart(2, "0")}</span>
+              <span aria-hidden="true">
+                {String(active + 1).padStart(2, "0")}
+              </span>
               <i />
-              <span>03</span>
+              <span aria-hidden="true">
+                {String(slides.length).padStart(2, "0")}
+              </span>
               <button
+                type="button"
                 aria-label="Destaque anterior"
-                onClick={() => set((slide + 2) % 3)}
+                onClick={() => moveHighlight(-1)}
               >
                 <ChevronLeft />
               </button>
               <button
+                type="button"
                 aria-label="Próximo destaque"
-                onClick={() => set((slide + 1) % 3)}
+                onClick={() => moveHighlight(1)}
               >
                 <ChevronRight />
               </button>
             </div>
-            <strong>{s.title}</strong>
-            <small>
-              <MapPin size={12} />
-              {s.place}
-            </small>
+            <div
+              className="hero-caption-text"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <span className="sr-only">{`Destaque ${active + 1} de ${slides.length}.`}</span>
+              <strong>{slide.title}</strong>
+              <small>
+                <MapPin size={12} />
+                {slide.place}
+              </small>
+              {failed && (
+                <span className="hero-photo-error">
+                  Não foi possível carregar a próxima foto.
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </section>

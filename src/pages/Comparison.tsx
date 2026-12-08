@@ -25,8 +25,8 @@ export default function Comparison() {
       <Eyebrow>Seleção pessoal</Eyebrow>
       <h1>Compare imóveis</h1>
       <p>
-        Consulte até três imóveis lado a lado. As linhas destacadas indicam
-        diferenças.
+        Consulte até três imóveis lado a lado. A indicação “Difere” marca
+        características com valores diferentes.
       </p>
       {q.isPending ? (
         <Loading />
@@ -59,6 +59,12 @@ export default function Comparison() {
               aria-label="Tabela de comparação"
             >
               <table>
+                <caption
+                  className="compare-scroll-hint"
+                  hidden={items.length < 2}
+                >
+                  Deslize a tabela para ver mais imóveis.
+                </caption>
                 <thead>
                   <tr>
                     <th>Imóveis</th>
@@ -74,19 +80,26 @@ export default function Comparison() {
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.map(([k, fn]) => (
-                    <tr
-                      key={k}
-                      className={
-                        new Set(items.map(fn)).size > 1 ? "different" : ""
-                      }
-                    >
-                      <th scope="row">{k}</th>
-                      {items.map((p) => (
-                        <td key={p.slug}>{fn(p)}</td>
-                      ))}
-                    </tr>
-                  ))}
+                  {rows.map(([label, value]) => {
+                    const values = items.map(value);
+                    const different = new Set(values).size > 1;
+                    return (
+                      <tr
+                        key={label}
+                        className={different ? "different" : undefined}
+                      >
+                        <th scope="row">
+                          {label}
+                          {different && (
+                            <span className="difference-label">Difere</span>
+                          )}
+                        </th>
+                        {items.map((property, index) => (
+                          <td key={property.slug}>{values[index]}</td>
+                        ))}
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

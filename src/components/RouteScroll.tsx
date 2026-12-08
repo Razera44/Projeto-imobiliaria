@@ -10,6 +10,8 @@ export default function RouteScroll() {
     history.scrollRestoration = "manual";
     const changed = previous.current !== pathname;
     previous.current = pathname;
+    if (changed)
+      document.getElementById("conteudo")?.focus({ preventScroll: true });
     const y = kind === "POP" ? positions.get(key) : changed ? 0 : undefined;
     if (y !== undefined) {
       const restore = () => window.scrollTo({ top: y, behavior: "instant" });

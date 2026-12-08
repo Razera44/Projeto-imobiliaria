@@ -10,7 +10,27 @@ test("01 início e mudança de destaque", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "inspiram vidas",
   );
-  await page.getByLabel("Próximo destaque").click();
+  const photo = page.locator('.hero-photo[data-layer="current"] img');
+  await expect(photo).toHaveJSProperty("complete", true);
+  let resume!: () => void;
+  const waitForPhoto = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route(/\/fotos\/0-\d+\.(avif|webp)$/, async (route) => {
+    await waitForPhoto;
+    await route.continue();
+  });
+  try {
+    await page.getByLabel("Próximo destaque").click();
+    await expect(
+      page.locator('.hero-photo[data-layer="pending"] img'),
+    ).toHaveAttribute("alt", "Villa Horizonte");
+    await expect(photo).toHaveAttribute("alt", "Casa do Bosque");
+    await expect(photo).toBeVisible();
+  } finally {
+    resume();
+  }
+  await expect(photo).toHaveAttribute("alt", "Villa Horizonte");
   await expect(page.locator(".hero-caption")).toContainText("Villa Horizonte");
 });
 test("02 navegação no cabeçalho", async ({ page }) => {
@@ -29,6 +49,44 @@ test("03 busca na home", async ({ page }) => {
   await page.getByRole("button", { name: "Buscar imóveis" }).click();
   await expect(page).toHaveURL(/comprar\?cidade=Barueri/);
   await expect(page.getByRole("article").first()).toContainText("Barueri");
+});
+test("busca avançada valida preço e aplica somente os filtros confirmados", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Finalidade", { exact: true }).selectOption("Alugar");
+  await page
+    .getByLabel("Localização", { exact: true })
+    .selectOption("São Paulo");
+  await page
+    .getByLabel("Tipo de imóvel", { exact: true })
+    .selectOption("Apartamento");
+  const opener = page.getByRole("button", {
+    name: "Bairro e preço",
+    exact: true,
+  });
+  const dialog = page.getByRole("dialog", { name: "Refinar busca" });
+  const apply = dialog.getByRole("button", { name: "Aplicar" });
+  const price = dialog.getByLabel("Preço máximo (R$)");
+  await opener.click();
+  await dialog.getByLabel("Bairro", { exact: true }).selectOption("Jardins");
+  await price.fill("-1");
+  await apply.click();
+  await expect(price).toHaveAttribute("aria-invalid", "true");
+  await expect(dialog.getByRole("alert")).toContainText("preço não negativo");
+  await price.fill("15000");
+  await apply.click();
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+  await expect(page.locator(".hero-filters")).toContainText("15.000");
+  await opener.click();
+  await price.fill("1");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".hero-filters")).toContainText("15.000");
+  await page.getByRole("button", { name: "Buscar imóveis" }).click();
+  await expect(page).toHaveURL(/\/alugar\?.*bairro=Jardins.*max=15000/);
+  await expect(page.getByRole("article")).toHaveCount(1);
+  await expect(page.getByRole("article").first()).toContainText("Lumière");
 });
 test("04 limite de preço", async ({ page }) => {
   const d = await filter(page);
@@ -81,7 +139,9 @@ test("11 galeria ampliada e teclado", async ({ page }) => {
   await page.goto(detail);
   await page.getByRole("button", { name: "Ampliar galeria" }).click();
   const d = page.getByRole("dialog");
-  await d.getByLabel("Próxima foto").click();
+  const gallery = d.getByRole("region", { name: "Galeria de fotos" });
+  await expect(gallery).toBeFocused();
+  await page.keyboard.press("ArrowRight");
   await expect(d.getByText("2 / 4")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(d).toHaveCount(0);
@@ -132,7 +192,9 @@ test("17 visita demonstrativa", async ({ page }) => {
   await d.getByLabel("Horário desejado").selectOption("14:00");
   await d.getByRole("checkbox").check();
   await d.getByRole("button", { name: "Simular envio" }).click();
-  await expect(d.getByText("Simulação concluída")).toBeVisible();
+  await expect(
+    d.getByRole("heading", { name: "Simulação concluída" }),
+  ).toBeFocused();
 });
 test("18 navegação mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 780 });

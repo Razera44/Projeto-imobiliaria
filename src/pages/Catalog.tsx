@@ -1,8 +1,8 @@
-import { useState, lazy, Suspense } from "react";
+import { useState, useEffect, useMemo, lazy, Suspense } from "react";
 import { useLocation, useSearchParams, Link } from "react-router-dom";
 import { Grid2X2, List, Map, SlidersHorizontal, X } from "lucide-react";
 import { useProperties } from "../domain/repository";
-import { search } from "../domain/search";
+import { catalogSorts, normalizeCatalogQuery, search } from "../domain/search";
 import {
   Card,
   Empty,
@@ -11,12 +11,12 @@ import {
   Breadcrumb,
   Eyebrow,
 } from "../components/UI";
-import Filters, { labels } from "../components/Filters";
+import Filters, { clearFilters, isFilter, labels } from "../components/Filters";
 import { useSelection } from "../domain/store";
 const PropertyMap = lazy(() => import("../components/Map"));
 export default function Catalog() {
   const { pathname } = useLocation(),
-    [url, setUrl] = useSearchParams(),
+    [params, setUrl] = useSearchParams(),
     [open, setOpen] = useState(false);
   const favorites = useSelection((s) => s.favorites),
     query = useProperties();
@@ -34,18 +34,39 @@ export default function Catalog() {
       : fixed === "Alugar"
         ? "Imóveis para alugar"
         : "Catálogo de imóveis";
-  const q = new URLSearchParams(url);
-  if (fixed) q.set("negocio", fixed);
-  const items = search(
-      (query.data || []).filter((x) => !saved || favorites.includes(x.slug)),
+  const url = useMemo(
+    () => normalizeCatalogQuery(params, fixed),
+    [params, fixed],
+  );
+  const items = useMemo(() => {
+    const q = new URLSearchParams(url);
+    if (fixed) q.set("negocio", fixed);
+    return search(
+      (query.data || []).filter(
+        (property) => !saved || favorites.includes(property.slug),
+      ),
       q,
-    ),
-    pages = Math.max(1, Math.ceil(items.length / 6)),
-    page = Math.min(
-      pages,
-      Math.max(1, parseInt(url.get("pagina") || "1") || 1),
-    ),
-    view = url.get("vista") || "grade";
+    );
+  }, [query.data, saved, favorites, url, fixed]);
+  const pages = Math.max(1, Math.ceil(items.length / 6));
+  const requestedPage = Number(url.get("pagina") ?? 1);
+  const page = Math.min(pages, requestedPage);
+  const view = url.get("vista") ?? "grade";
+  const activeFilters = Array.from(url.entries()).filter(
+    (entry): entry is [keyof typeof labels, string] => isFilter(entry[0]),
+  );
+
+  useEffect(() => {
+    const normalized = new URLSearchParams(url);
+    if (query.isSuccess && page !== requestedPage) {
+      if (page > 1) normalized.set("pagina", String(page));
+      else normalized.delete("pagina");
+    }
+    if (params.toString() !== normalized.toString()) {
+      setUrl(normalized, { replace: true });
+    }
+  }, [url, params, page, requestedPage, query.isSuccess, setUrl]);
+
   const change = (k: string, v: string) => {
     const n = new URLSearchParams(url);
     n.delete("pagina");
@@ -59,12 +80,17 @@ export default function Catalog() {
       <Eyebrow>Seleção Vértice</Eyebrow>
       <h1>{title}</h1>
       <div className="toolbar">
-        <button className="secondary" onClick={() => setOpen(true)}>
+        <button
+          className="secondary"
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+        >
           <SlidersHorizontal size={16} />
           Filtros
         </button>
-        <strong aria-live="polite">
-          {items.length} {items.length === 1 ? "imóvel" : "imóveis"}
+        <strong role="status">
+          {query.isSuccess &&
+            `${items.length} ${items.length === 1 ? "imóvel" : "imóveis"}`}
         </strong>
         <label className="sort">
           <span className="sr-only">Ordenar por</span>
@@ -72,13 +98,7 @@ export default function Catalog() {
             value={url.get("ordem") || ""}
             onChange={(e) => change("ordem", e.target.value)}
           >
-            {[
-              ["", "Mais recentes"],
-              ["menor", "Menor preço"],
-              ["maior", "Maior preço"],
-              ["area", "Maior área"],
-              ["destaques", "Destaques"],
-            ].map(([v, l]) => (
+            {catalogSorts.map(([v, l]) => (
               <option key={v} value={v}>
                 {l}
               </option>
@@ -106,27 +126,31 @@ export default function Catalog() {
           })}
         </div>
       </div>
-      <div className="chips">
-        {Array.from(url.entries())
-          .filter(([k]) => labels[k] && !(fixed && k === "negocio"))
-          .map(([k, v]) => (
+      {activeFilters.length > 0 && (
+        <div className="chips" role="group" aria-label="Filtros ativos">
+          {activeFilters.map(([key, value]) => (
             <button
-              key={k + v}
+              key={`${key}:${value}`}
+              aria-label={`Remover filtro ${labels[key]} · ${value}`}
               onClick={() => {
-                const n = new URLSearchParams(url);
-                n.delete(k, v);
-                n.delete("pagina");
-                setUrl(n);
+                const next = new URLSearchParams(url);
+                next.delete(key, value);
+                next.delete("pagina");
+                setUrl(next);
               }}
             >
-              {labels[k]} · {v}
+              {labels[key]} · {value}
               <X size={13} />
             </button>
           ))}
-        {Array.from(url.keys()).some((k) => labels[k]) && (
-          <button onClick={() => setUrl({})}>Limpar filtros</button>
-        )}
-      </div>
+          <button
+            className="clear-filters"
+            onClick={() => setUrl(clearFilters(url))}
+          >
+            Limpar filtros
+          </button>
+        </div>
+      )}
       {query.isPending ? (
         <Loading />
       ) : query.isError ? (
@@ -149,7 +173,10 @@ export default function Catalog() {
               Explorar imóveis
             </Link>
           ) : (
-            <button className="primary" onClick={() => setUrl({})}>
+            <button
+              className="primary"
+              onClick={() => setUrl(clearFilters(url))}
+            >
               Limpar busca
             </button>
           )}

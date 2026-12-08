@@ -28,118 +28,81 @@ const esc = (s) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const pages = [
-  [
-    "/",
-    "Espaços que inspiram vidas.",
-    "Conheça a curadoria demonstrativa de imóveis Vértice.",
-  ],
-  [
-    "/imoveis",
-    "Catálogo de imóveis",
-    "Explore casas, apartamentos e terrenos.",
-  ],
-  [
-    "/comprar",
-    "Imóveis à venda",
-    "Consulte os imóveis disponíveis para compra.",
-  ],
-  ["/alugar", "Imóveis para alugar", "Explore a seleção para locação."],
-  ["/contato", "Fale conosco", "Atendimento demonstrativo da Vértice."],
-  [
-    "/sobre",
-    "Um olhar sobre o morar",
-    "Conheça a proposta de curadoria da Vértice.",
-  ],
-  [
-    "/anuncie-seu-imovel",
-    "Anuncie seu imóvel",
-    "Apresente seu imóvel à nossa curadoria.",
-  ],
-  [
-    "/privacidade",
-    "Política de privacidade",
-    "Entenda o uso de dados na demonstração.",
-  ],
-  ["/termos", "Termos de uso", "Condições de utilização do catálogo."],
-  [
-    "/favoritos",
-    "Seus favoritos",
-    "Consulte os imóveis salvos neste navegador.",
-  ],
-  ["/comparar", "Compare imóveis", "Consulte as diferenças entre os imóveis."],
-  ...items.map((p) => ["/imoveis/" + p.slug, p.title, p.description]),
-];
 const server = await createServer({
   server: { middlewareMode: true, hmr: false },
   appType: "custom",
 });
 const { renderPage } = await server.ssrLoadModule("/src/prerender.tsx");
-for (const [route, title, desc] of pages) {
-  const item = items.find((p) => route === "/imoveis/" + p.slug);
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": item ? "RealEstateListing" : "WebPage",
-    name: title,
-    description: desc,
-    ...(base && { url: base + route }),
-    ...(item && {
-      datePosted: item.date,
-      image: (base || "") + "/fotos/" + item.images[0] + "-1200.webp",
-    }),
-  };
-  const media =
-    (base || "") + "/fotos/" + (item?.images[0] ?? 2) + "-1200.webp";
-  const extra =
-    '<meta name="robots" content="' +
-    (env.VITE_INDEXABLE === "true" &&
-    base &&
-    !["/comparar", "/favoritos"].includes(route)
-      ? "index,follow"
-      : "noindex,follow") +
-    '"><meta property="og:title" content="' +
-    esc(title) +
-    ' | Vértice"><meta property="og:description" content="' +
-    esc(desc) +
-    '"><meta property="og:image" content="' +
-    esc(media) +
-    '"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">' +
-    (base
-      ? '<link rel="canonical" href="' +
-        esc(base + route) +
-        '"><meta property="og:url" content="' +
-        esc(base + route) +
-        '">'
-      : "") +
-    '<script type="application/ld+json">' +
-    JSON.stringify(schema).replaceAll("<", "\\u003c") +
-    "</script>";
-  let html = template
+const { getPageMetadata, staticRoutes } = await server.ssrLoadModule(
+  "/src/domain/metadata.ts",
+);
+const indexable = Boolean(base) && env.VITE_INDEXABLE === "true";
+const listings = new Map(
+  items.map((property) => ["/imoveis/" + property.slug, property]),
+);
+const routes = [...staticRoutes, ...listings.keys()];
+const pages = routes.map((route) => [
+  route,
+  getPageMetadata(route, base, indexable, listings.get(route)),
+]);
+
+function renderHtml(route, metadata) {
+  const tags = Object.entries(metadata.tags)
+    .filter(([name]) => name !== "description")
+    .map(([name, value]) => {
+      const attribute = name.startsWith("og:") ? "property" : "name";
+      return `<meta ${attribute}="${name}" content="${esc(value)}">`;
+    })
+    .join("");
+  const canonical = metadata.canonical
+    ? `<link rel="canonical" href="${esc(metadata.canonical)}">`
+    : "";
+  const structured = JSON.stringify(metadata.structured).replaceAll(
+    "<",
+    "\\u003c",
+  );
+  return template
     .replace(
       /<title>.*?<\/title>/,
-      "<title>" + esc(title) + " | Vértice</title>",
+      () => `<title>${esc(metadata.title)}</title>`,
     )
     .replace(
-      /<meta name="description"[^>]*>/,
-      '<meta name="description" content="' + esc(desc) + '">',
+      /<meta\s+name="description"[^>]*>/,
+      () =>
+        `<meta name="description" content="${esc(metadata.tags.description)}">`,
     )
-    .replace("</head>", extra + "</head>")
+    .replace(
+      "</head>",
+      () =>
+        tags +
+        canonical +
+        `<script type="application/ld+json">${structured}</script></head>`,
+    )
     .replace(
       '<div id="root"></div>',
-      '<div id="root">' + renderPage(route, items) + "</div>",
+      () => '<div id="root">' + renderPage(route, items) + "</div>",
     );
-  if (route === "/") {
-    html = html
-      .replace(
-        "<head>",
-        '<head><link rel="preload" as="image" type="image/avif" imagesrcset="/fotos/2-640.avif 640w, /fotos/2-1200.avif 1200w, /fotos/2-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">',
-      )
-      .replace(
-        "</body>",
+}
+
+for (const [route, metadata] of pages) {
+  let html = renderHtml(route, metadata);
+  if (route === "/" || listings.has(route)) {
+    const seed = JSON.stringify(items).replaceAll("<", "\\u003c");
+    html = html.replace(
+      "</body>",
+      () =>
         '<script type="application/json" id="initial-catalog">' +
-          JSON.stringify(items).replaceAll("<", "\\u003c") +
-          "</script></body>",
-      );
+        seed +
+        "</script></body>",
+    );
+  }
+  if (route === "/") {
+    html = html.replace(
+      /<meta\s+name="viewport"[^>]*>/,
+      (viewport) =>
+        viewport +
+        '<link rel="preload" as="image" type="image/avif" imagesrcset="/fotos/2-640.avif 640w, /fotos/2-1200.avif 1200w, /fotos/2-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">',
+    );
     const cssLink = html.match(
       /<link rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/,
     );
@@ -154,30 +117,29 @@ for (const [route, title, desc] of pages) {
 }
 await fs.writeFile(
   "dist/404.html",
-  template
-    .replace(
-      '<div id="root"></div>',
-      '<div id="root">' + renderPage("/pagina-ausente", items) + "</div>",
-    )
-    .replace("</head>", '<meta name="robots" content="noindex,follow"></head>'),
+  renderHtml(
+    "/pagina-ausente",
+    getPageMetadata("/pagina-ausente", base, false),
+  ),
 );
 await server.close();
 await fs.writeFile(
   "dist/robots.txt",
   "User-agent: *\n" +
-    (base && env.VITE_INDEXABLE === "true"
+    (indexable
       ? "Allow: /\nDisallow: /*?\nSitemap: " + base + "/sitemap.xml\n"
       : "Disallow: /\n"),
 );
 await fs.writeFile(
   "dist/sitemap.xml",
   '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-    (base
-      ? pages
-          .filter(([r]) => !["/comparar", "/favoritos"].includes(r))
-          .map(([r]) => "<url><loc>" + esc(base + r) + "</loc></url>")
-          .join("")
-      : "") +
+    pages
+      .filter(([, metadata]) => metadata.index)
+      .map(
+        ([, metadata]) =>
+          "<url><loc>" + esc(metadata.canonical) + "</loc></url>",
+      )
+      .join("") +
     "</urlset>",
 );
 console.log("HTML estático para", pages.length, "rotas.");
