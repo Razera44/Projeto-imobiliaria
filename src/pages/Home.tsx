@@ -247,8 +247,16 @@ export default function Home() {
         ) : (
           <>
             <div className="cards">
-              {picks.slice(offset, offset + 3).map((p) => (
-                <Card p={p} key={p.slug} />
+              {picks.slice(offset, offset + 3).map((p, index) => (
+                <Card
+                  p={p}
+                  key={p.slug}
+                  sizes={
+                    index === 0
+                      ? "(max-width:700px) 90vw, min(51vw, 864px)"
+                      : "(max-width:700px) 90vw, min(44vw, 740px)"
+                  }
+                />
               ))}
             </div>
             {picks.length > 3 && (

@@ -166,12 +166,12 @@ export function FavoriteButton({ p }: { p: Property }) {
     </button>
   );
 }
-export function Card({ p }: { p: Property }) {
+export function Card({ p, sizes }: { p: Property; sizes?: string }) {
   return (
     <article className="card">
       <div className="card-photo">
         <Link to={"/imoveis/" + p.slug} tabIndex={-1} aria-hidden="true">
-          <Picture id={p.images[0]} alt={p.title} />
+          <Picture id={p.images[0]} alt={p.title} sizes={sizes} />
         </Link>
         <span className="badge">
           {p.deal === "Comprar" ? "Venda" : "Locação"}
