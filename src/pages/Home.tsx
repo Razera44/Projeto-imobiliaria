@@ -293,14 +293,12 @@ export default function Home() {
           <div className="category-links">
             {categories.map((c, i) => (
               <Link key={c} to={"/imoveis?tipo=" + encodeURIComponent(c)}>
-                <img
-                  src={"/fotos/" + [6, 5, 3, 13, 11, 8][i] + "-144.webp"}
-                  loading="lazy"
-                  width="60"
-                  height="44"
+                <Picture
+                  id={[6, 5, 3, 13, 11, 8][i]}
+                  sizes="(max-width:540px) 90vw, (max-width:900px) 45vw, min(30vw, 500px)"
                   alt=""
                 />
-                {c}
+                <span>{c}</span>
                 <ArrowUpRight size={18} />
               </Link>
             ))}

@@ -4,7 +4,7 @@ import type { FeatureCollection } from "geojson";
 import "leaflet/dist/leaflet.css";
 import boundaries from "../domain/municipios.json";
 import type { Property } from "../domain/model";
-const palette = ["#e5e8d8", "#d9e3d3", "#e6e4d3", "#dfe6da"];
+const palette = ["#e9e3d8", "#dcd1c1", "#e2dacd", "#f1eae0"];
 export default function PropertyMap({ items }: { items: Property[] }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -29,7 +29,7 @@ export default function PropertyMap({ items }: { items: Property[] }) {
     );
     const geo = L.geoJSON(boundaries as FeatureCollection, {
       style: (f) => ({
-        color: "#9fab97",
+        color: "#9c8e7e",
         weight: 1,
         fillColor: palette[String(f?.properties?.name).length % palette.length],
         fillOpacity: 1,
