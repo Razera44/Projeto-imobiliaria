@@ -1,0 +1,67 @@
+{
+  "name": "vertice-imoveis",
+  "version": "1.0.0",
+  "description": "Vértice — plataforma demonstrativa de curadoria imobiliária",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "build": "tsc --noEmit && vite build && node scripts/seo.mjs",
+    "e2e": "playwright test",
+    "lint": "eslint src tests",
+    "typecheck": "tsc --noEmit",
+    "start": "node scripts/serve.mjs",
+    "format": "prettier --write src tests scripts *.ts *.js",
+    "review": "node scripts/review.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@hookform/resolvers": "^7.0.12",
+    "@tanstack/react-query": "^5.108.6",
+    "embla-carousel-react": "^8.6.0",
+    "gsap": "^3.15.1",
+    "leaflet": "^1.9.4",
+    "lenis": "^1.3.30",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.0",
+    "jsdom": "^26.1.0",
+    "lighthouse": "^13.7.0",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

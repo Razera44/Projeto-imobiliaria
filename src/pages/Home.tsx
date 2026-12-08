@@ -1,0 +1,221 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  ArrowDown,
+} from "lucide-react";
+import { Card, Eyebrow, Failure, Loading, Picture } from "../components/UI";
+import HeroSearch from "../components/HeroSearch";
+import { useProperties } from "../domain/repository";
+import { categories, regions } from "../domain/config";
+const slides = [
+  { id: 2, title: "Casa do Bosque", place: "Alto de Pinheiros, SP" },
+  { id: 0, title: "Villa Horizonte", place: "Alphaville, SP" },
+  { id: 1, title: "Apartamento Lumière", place: "Jardins, SP" },
+];
+export default function Home() {
+  const { data, isPending, isError, refetch } = useProperties();
+  const [slide, set] = useState(0),
+    [filter, pick] = useState("Todos");
+  const [offset, setOffset] = useState(0);
+  const picks = (data || []).filter(
+    (p) =>
+      p.featured &&
+      (filter === "Todos" ||
+        p.category ===
+          {
+            Casas: "Casa",
+            Apartamentos: "Apartamento",
+            Coberturas: "Cobertura",
+          }[filter]),
+  );
+  const s = slides[slide];
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-bg" key={s.id}>
+          <Picture id={s.id} alt={s.title} hero />
+        </div>
+        <div className="wrap hero-content">
+          <div className="hero-copy">
+            <Eyebrow>Curadoria imobiliária</Eyebrow>
+            <h1>
+              Espaços que
+              <br />
+              <em>inspiram vidas.</em>
+            </h1>
+            <p>
+              Uma seleção de imóveis singulares para quem valoriza
+              <br className="wide" /> arquitetura, localização e bem-estar.
+            </p>
+            <Link className="hero-link" to="/imoveis">
+              Explorar imóveis <ArrowUpRight size={16} />
+            </Link>
+          </div>
+          <a className="scroll-hint" href="#busca" aria-label="Ir para a busca">
+            <ArrowDown size={14} />
+          </a>
+          <div className="hero-caption">
+            <div className="slide-control">
+              <span>{String(slide + 1).padStart(2, "0")}</span>
+              <i />
+              <span>03</span>
+              <button
+                aria-label="Destaque anterior"
+                onClick={() => set((slide + 2) % 3)}
+              >
+                <ChevronLeft />
+              </button>
+              <button
+                aria-label="Próximo destaque"
+                onClick={() => set((slide + 1) % 3)}
+              >
+                <ChevronRight />
+              </button>
+            </div>
+            <strong>{s.title}</strong>
+            <small>
+              <MapPin size={12} />
+              {s.place}
+            </small>
+          </div>
+        </div>
+      </section>
+      <div className="wrap search-wrap" id="busca">
+        <HeroSearch />
+      </div>
+      <section className="wrap collection">
+        <div className="section-head">
+          <div>
+            <Eyebrow>Seleção Vértice</Eyebrow>
+            <h2>Imóveis em destaque</h2>
+          </div>
+          <Link className="text-link" to="/imoveis">
+            Ver todos os imóveis <ArrowRight size={16} />
+          </Link>
+        </div>
+        <div className="tabs">
+          {["Todos", "Casas", "Apartamentos", "Coberturas"].map((t, i) => (
+            <button
+              key={t}
+              aria-pressed={filter === t}
+              onClick={() => {
+                pick(t);
+                setOffset(0);
+              }}
+            >
+              {t}
+              {i === 0 && data && (
+                <small>{data.filter((p) => p.featured).length}</small>
+              )}
+            </button>
+          ))}
+        </div>
+        {isPending ? (
+          <Loading />
+        ) : isError ? (
+          <Failure retry={refetch} />
+        ) : (
+          <>
+            <div className="cards">
+              {picks.slice(offset, offset + 3).map((p) => (
+                <Card p={p} key={p.slug} />
+              ))}
+            </div>
+            {picks.length > 3 && (
+              <div className="pick-pages">
+                <button
+                  className="circle"
+                  disabled={!offset}
+                  onClick={() => setOffset(0)}
+                  aria-label="Destaques anteriores"
+                >
+                  <ChevronLeft size={17} />
+                </button>
+                <span aria-live="polite">
+                  {offset + 1}–{Math.min(offset + 3, picks.length)} de{" "}
+                  {picks.length}
+                </span>
+                <button
+                  className="circle"
+                  disabled={offset + 3 >= picks.length}
+                  onClick={() => setOffset(offset + 3)}
+                  aria-label="Mais imóveis em destaque"
+                >
+                  <ChevronRight size={17} />
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </section>
+      <section className="category-band">
+        <div className="wrap">
+          <Eyebrow>Por tipologia</Eyebrow>
+          <h2>Explore por categoria</h2>
+          <div className="category-links">
+            {categories.map((c, i) => (
+              <Link key={c} to={"/imoveis?tipo=" + encodeURIComponent(c)}>
+                <img
+                  src={"/fotos/" + [6, 5, 3, 13, 11, 8][i] + "-640.avif"}
+                  loading="lazy"
+                  width="60"
+                  height="44"
+                  alt=""
+                />
+                {c}
+                <ArrowUpRight size={18} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="wrap section">
+        <Eyebrow>Localizações</Eyebrow>
+        <h2>Encontre seu bairro</h2>
+        <div className="regions">
+          {regions.slice(0, 3).map(([r], i) => (
+            <Link key={r} to={"/imoveis?bairro=" + encodeURIComponent(r)}>
+              <Picture
+                id={[3, 0, 5][i]}
+                alt="Arquitetura residencial ilustrativa"
+              />
+              <span>
+                {r}
+                <small>
+                  {data?.filter((p) => p.location.district === r).length ?? "—"}{" "}
+                  imóveis demonstrativos
+                </small>
+              </span>
+              <ArrowUpRight />
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="wrap editorial">
+        <Picture id={1} alt="Ambiente de estar integrado à arquitetura" />
+        <div>
+          <Eyebrow>Sobre a Vértice</Eyebrow>
+          <h2>Um olhar atento a cada escolha.</h2>
+          <p>
+            Do primeiro contato à visita, nossa proposta é ouvir o que importa
+            para você e explicar cada etapa da negociação com clareza.
+          </p>
+          <Link className="text-link" to="/sobre">
+            Conheça a Vértice <ArrowRight size={16} />
+          </Link>
+        </div>
+      </section>
+      <div className="owner-cta wrap">
+        <h2>Seu imóvel na nossa seleção</h2>
+        <Link className="primary" to="/anuncie-seu-imovel">
+          Anuncie seu imóvel <ArrowUpRight size={16} />
+        </Link>
+      </div>
+    </>
+  );
+}

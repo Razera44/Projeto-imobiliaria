@@ -1,0 +1,654 @@
+[
+  {
+    "title": "Casa do Bosque",
+    "slug": "casa-do-bosque",
+    "category": "Casa",
+    "deal": "Comprar",
+    "location": {
+      "district": "Alto de Pinheiros",
+      "city": "São Paulo",
+      "lat": -23.55,
+      "lng": -46.71
+    },
+    "price": 485000000,
+    "area": 420,
+    "total": 460,
+    "beds": 3,
+    "baths": 3,
+    "parking": 2,
+    "suites": 1,
+    "fee": 0,
+    "tax": 50400,
+    "features": [
+      "Churrasqueira",
+      "Suíte",
+      "Mobiliado",
+      "Aceita animais"
+    ],
+    "images": [
+      2,
+      1,
+      9,
+      12
+    ],
+    "description": "Painéis de madeira e grandes caixilhos aproximam o estar do jardim arborizado. A ala íntima ocupa o pavimento superior, com vista para as copas.",
+    "featured": true,
+    "code": "VT-1001",
+    "date": "2026-11-28",
+    "status": "Disponível"
+  },
+  {
+    "title": "Apartamento Lumière",
+    "slug": "apartamento-lumiere",
+    "category": "Apartamento",
+    "deal": "Alugar",
+    "location": {
+      "district": "Jardins",
+      "city": "São Paulo",
+      "lat": -23.571,
+      "lng": -46.665
+    },
+    "price": 1250000,
+    "area": 185,
+    "total": 225,
+    "beds": 4,
+    "baths": 4,
+    "parking": 3,
+    "suites": 1,
+    "fee": 85000,
+    "tax": 22200,
+    "features": [
+      "Piscina",
+      "Churrasqueira",
+      "Suíte",
+      "Condomínio fechado",
+      "Mobiliado",
+      "Acessibilidade"
+    ],
+    "images": [
+      1,
+      3,
+      12
+    ],
+    "description": "A planta aberta reúne jantar e estar em torno de uma mesa central. A luz natural valoriza os acabamentos claros durante o dia.",
+    "featured": true,
+    "code": "VT-1002",
+    "date": "2026-11-27",
+    "status": "Disponível"
+  },
+  {
+    "title": "Villa Horizonte",
+    "slug": "villa-horizonte",
+    "category": "Casa",
+    "deal": "Comprar",
+    "location": {
+      "district": "Alphaville",
+      "city": "Barueri",
+      "lat": -23.486,
+      "lng": -46.86
+    },
+    "price": 690000000,
+    "area": 510,
+    "total": 550,
+    "beds": 5,
+    "baths": 5,
+    "parking": 4,
+    "suites": 1,
+    "fee": 0,
+    "tax": 61200,
+    "features": [
+      "Piscina",
+      "Suíte",
+      "Condomínio fechado",
+      "Aceita animais",
+      "Acessibilidade"
+    ],
+    "images": [
+      0,
+      4,
+      3
+    ],
+    "description": "Os volumes brancos se abrem para um terraço com piscina. A distribuição privilegia o convívio ao ar livre e a privacidade dos dormitórios.",
+    "featured": true,
+    "code": "VT-1003",
+    "date": "2026-11-26",
+    "status": "Disponível"
+  },
+  {
+    "title": "Residência Pátio",
+    "slug": "residencia-patio",
+    "category": "Casa",
+    "deal": "Comprar",
+    "location": {
+      "district": "Vila Nova Conceição",
+      "city": "São Paulo",
+      "lat": -23.593,
+      "lng": -46.672
+    },
+    "price": 270000000,
+    "area": 250,
+    "total": 290,
+    "beds": 3,
+    "baths": 3,
+    "parking": 2,
+    "suites": 1,
+    "fee": 0,
+    "tax": 30000,
+    "features": [
+      "Churrasqueira",
+      "Suíte",
+      "Mobiliado",
+      "Aceita animais"
+    ],
+    "images": [
+      6,
+      5,
+      12
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Vila Nova Conceição aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": true,
+    "code": "VT-1004",
+    "date": "2026-11-25",
+    "status": "Disponível"
+  },
+  {
+    "title": "Cobertura das Oliveiras",
+    "slug": "cobertura-das-oliveiras",
+    "category": "Cobertura",
+    "deal": "Comprar",
+    "location": {
+      "district": "Itaim Bibi",
+      "city": "São Paulo",
+      "lat": -23.585,
+      "lng": -46.68
+    },
+    "price": 420000000,
+    "area": 340,
+    "total": 380,
+    "beds": 4,
+    "baths": 4,
+    "parking": 3,
+    "suites": 1,
+    "fee": 85000,
+    "tax": 40800,
+    "features": [
+      "Piscina",
+      "Churrasqueira",
+      "Suíte",
+      "Condomínio fechado",
+      "Mobiliado",
+      "Acessibilidade"
+    ],
+    "images": [
+      3,
+      5,
+      10
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Itaim Bibi aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": true,
+    "code": "VT-1005",
+    "date": "2026-11-24",
+    "status": "Disponível"
+  },
+  {
+    "title": "Casa da Enseada",
+    "slug": "casa-da-enseada",
+    "category": "Casa",
+    "deal": "Alugar",
+    "location": {
+      "district": "Itamambuca",
+      "city": "Ubatuba",
+      "lat": -23.4,
+      "lng": -45.01
+    },
+    "price": 870000,
+    "area": 280,
+    "total": 320,
+    "beds": 5,
+    "baths": 5,
+    "parking": 4,
+    "suites": 1,
+    "fee": 0,
+    "tax": 33600,
+    "features": [
+      "Piscina",
+      "Suíte",
+      "Condomínio fechado",
+      "Aceita animais",
+      "Acessibilidade"
+    ],
+    "images": [
+      7,
+      1,
+      12
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Itamambuca aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": true,
+    "code": "VT-1006",
+    "date": "2026-11-23",
+    "status": "Disponível"
+  },
+  {
+    "title": "Studio Aurora",
+    "slug": "studio-aurora",
+    "category": "Apartamento",
+    "deal": "Comprar",
+    "location": {
+      "district": "Alto de Pinheiros",
+      "city": "São Paulo",
+      "lat": -23.55,
+      "lng": -46.71
+    },
+    "price": 65000000,
+    "area": 52,
+    "total": 92,
+    "beds": 1,
+    "baths": 3,
+    "parking": 2,
+    "suites": 1,
+    "fee": 85000,
+    "tax": 6240,
+    "features": [
+      "Churrasqueira",
+      "Suíte",
+      "Mobiliado",
+      "Aceita animais"
+    ],
+    "images": [
+      5,
+      12,
+      10
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Alto de Pinheiros aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1007",
+    "date": "2026-11-22",
+    "status": "Disponível"
+  },
+  {
+    "title": "Terraço dos Ipês",
+    "slug": "terraco-dos-ipes",
+    "category": "Cobertura",
+    "deal": "Comprar",
+    "location": {
+      "district": "Jardins",
+      "city": "São Paulo",
+      "lat": -23.571,
+      "lng": -46.665
+    },
+    "price": 290000000,
+    "area": 198,
+    "total": 238,
+    "beds": 4,
+    "baths": 4,
+    "parking": 3,
+    "suites": 1,
+    "fee": 85000,
+    "tax": 23760,
+    "features": [
+      "Piscina",
+      "Churrasqueira",
+      "Suíte",
+      "Condomínio fechado",
+      "Mobiliado",
+      "Acessibilidade"
+    ],
+    "images": [
+      3,
+      1,
+      5
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Jardins aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1008",
+    "date": "2026-11-21",
+    "status": "Disponível"
+  },
+  {
+    "title": "Lote Alameda Verde",
+    "slug": "lote-alameda-verde",
+    "category": "Terreno",
+    "deal": "Comprar",
+    "location": {
+      "district": "Alphaville",
+      "city": "Barueri",
+      "lat": -23.486,
+      "lng": -46.86
+    },
+    "price": 120000000,
+    "area": 820,
+    "total": 820,
+    "beds": 0,
+    "baths": 0,
+    "parking": 0,
+    "suites": 0,
+    "fee": 0,
+    "tax": 98400,
+    "features": [],
+    "images": [
+      13
+    ],
+    "description": "Lote com espaço para desenvolver um projeto residencial próprio. A localização em Alphaville aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1009",
+    "date": "2026-11-20",
+    "status": "Disponível"
+  },
+  {
+    "title": "Ateliê Paulista",
+    "slug": "atelie-paulista",
+    "category": "Comercial",
+    "deal": "Alugar",
+    "location": {
+      "district": "Vila Nova Conceição",
+      "city": "São Paulo",
+      "lat": -23.593,
+      "lng": -46.672
+    },
+    "price": 750000,
+    "area": 120,
+    "total": 160,
+    "beds": 0,
+    "baths": 2,
+    "parking": 2,
+    "suites": 0,
+    "fee": 85000,
+    "tax": 14400,
+    "features": [],
+    "images": [
+      11,
+      1
+    ],
+    "description": "Ambientes de trabalho com planta flexível e boa iluminação natural. A localização em Vila Nova Conceição aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1010",
+    "date": "2026-11-19",
+    "status": "Disponível"
+  },
+  {
+    "title": "Residencial Cedros",
+    "slug": "residencial-cedros",
+    "category": "Condomínio",
+    "deal": "Comprar",
+    "location": {
+      "district": "Itaim Bibi",
+      "city": "São Paulo",
+      "lat": -23.585,
+      "lng": -46.68
+    },
+    "price": 395000000,
+    "area": 320,
+    "total": 360,
+    "beds": 4,
+    "baths": 4,
+    "parking": 3,
+    "suites": 1,
+    "fee": 85000,
+    "tax": 38400,
+    "features": [
+      "Piscina",
+      "Churrasqueira",
+      "Suíte",
+      "Condomínio fechado",
+      "Mobiliado",
+      "Acessibilidade"
+    ],
+    "images": [
+      8,
+      1,
+      12
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Itaim Bibi aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1011",
+    "date": "2026-11-18",
+    "status": "Disponível"
+  },
+  {
+    "title": "Casa Veranda",
+    "slug": "casa-veranda",
+    "category": "Casa",
+    "deal": "Comprar",
+    "location": {
+      "district": "Itamambuca",
+      "city": "Ubatuba",
+      "lat": -23.4,
+      "lng": -45.01
+    },
+    "price": 310000000,
+    "area": 290,
+    "total": 330,
+    "beds": 5,
+    "baths": 5,
+    "parking": 4,
+    "suites": 1,
+    "fee": 0,
+    "tax": 34800,
+    "features": [
+      "Piscina",
+      "Suíte",
+      "Condomínio fechado",
+      "Aceita animais",
+      "Acessibilidade"
+    ],
+    "images": [
+      7,
+      3
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Itamambuca aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1012",
+    "date": "2026-11-17",
+    "status": "Disponível"
+  },
+  {
+    "title": "Apartamento Brisa",
+    "slug": "apartamento-brisa",
+    "category": "Apartamento",
+    "deal": "Comprar",
+    "location": {
+      "district": "Alto de Pinheiros",
+      "city": "São Paulo",
+      "lat": -23.55,
+      "lng": -46.71
+    },
+    "price": 98000000,
+    "area": 82,
+    "total": 122,
+    "beds": 3,
+    "baths": 3,
+    "parking": 2,
+    "suites": 1,
+    "fee": 85000,
+    "tax": 9840,
+    "features": [
+      "Churrasqueira",
+      "Suíte",
+      "Mobiliado",
+      "Aceita animais"
+    ],
+    "images": [
+      5,
+      12
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Alto de Pinheiros aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1013",
+    "date": "2026-11-16",
+    "status": "Disponível"
+  },
+  {
+    "title": "Cobertura Vista Alta",
+    "slug": "cobertura-vista-alta",
+    "category": "Cobertura",
+    "deal": "Alugar",
+    "location": {
+      "district": "Jardins",
+      "city": "São Paulo",
+      "lat": -23.571,
+      "lng": -46.665
+    },
+    "price": 1600000,
+    "area": 260,
+    "total": 300,
+    "beds": 4,
+    "baths": 4,
+    "parking": 3,
+    "suites": 1,
+    "fee": 85000,
+    "tax": 31200,
+    "features": [
+      "Piscina",
+      "Churrasqueira",
+      "Suíte",
+      "Condomínio fechado",
+      "Mobiliado",
+      "Acessibilidade"
+    ],
+    "images": [
+      1,
+      3
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Jardins aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1014",
+    "date": "2026-11-15",
+    "status": "Disponível"
+  },
+  {
+    "title": "Lote do Mirante",
+    "slug": "lote-do-mirante",
+    "category": "Terreno",
+    "deal": "Comprar",
+    "location": {
+      "district": "Alphaville",
+      "city": "Barueri",
+      "lat": -23.486,
+      "lng": -46.86
+    },
+    "price": 85000000,
+    "area": 560,
+    "total": 560,
+    "beds": 0,
+    "baths": 0,
+    "parking": 0,
+    "suites": 0,
+    "fee": 0,
+    "tax": 67200,
+    "features": [],
+    "images": [
+      13
+    ],
+    "description": "Lote com espaço para desenvolver um projeto residencial próprio. A localização em Alphaville aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1015",
+    "date": "2026-11-14",
+    "status": "Disponível"
+  },
+  {
+    "title": "Escritório Faria Lima",
+    "slug": "escritorio-faria-lima",
+    "category": "Comercial",
+    "deal": "Comprar",
+    "location": {
+      "district": "Vila Nova Conceição",
+      "city": "São Paulo",
+      "lat": -23.593,
+      "lng": -46.672
+    },
+    "price": 148000000,
+    "area": 80,
+    "total": 120,
+    "beds": 0,
+    "baths": 2,
+    "parking": 2,
+    "suites": 0,
+    "fee": 85000,
+    "tax": 9600,
+    "features": [],
+    "images": [
+      11,
+      1
+    ],
+    "description": "Ambientes de trabalho com planta flexível e boa iluminação natural. A localização em Vila Nova Conceição aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1016",
+    "date": "2026-11-13",
+    "status": "Disponível"
+  },
+  {
+    "title": "Vila das Palmeiras",
+    "slug": "vila-das-palmeiras",
+    "category": "Condomínio",
+    "deal": "Comprar",
+    "location": {
+      "district": "Itaim Bibi",
+      "city": "São Paulo",
+      "lat": -23.585,
+      "lng": -46.68
+    },
+    "price": 425000000,
+    "area": 410,
+    "total": 450,
+    "beds": 4,
+    "baths": 4,
+    "parking": 3,
+    "suites": 1,
+    "fee": 85000,
+    "tax": 49200,
+    "features": [
+      "Piscina",
+      "Churrasqueira",
+      "Suíte",
+      "Condomínio fechado",
+      "Mobiliado",
+      "Acessibilidade"
+    ],
+    "images": [
+      6,
+      5
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Itaim Bibi aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1017",
+    "date": "2026-11-12",
+    "status": "Disponível"
+  },
+  {
+    "title": "Apartamento Galeria",
+    "slug": "apartamento-galeria",
+    "category": "Apartamento",
+    "deal": "Alugar",
+    "location": {
+      "district": "Itamambuca",
+      "city": "Ubatuba",
+      "lat": -23.4,
+      "lng": -45.01
+    },
+    "price": 640000,
+    "area": 118,
+    "total": 158,
+    "beds": 5,
+    "baths": 5,
+    "parking": 4,
+    "suites": 1,
+    "fee": 85000,
+    "tax": 14160,
+    "features": [
+      "Piscina",
+      "Suíte",
+      "Condomínio fechado",
+      "Aceita animais",
+      "Acessibilidade"
+    ],
+    "images": [
+      3,
+      12
+    ],
+    "description": "Ambientes integrados e aberturas amplas favorecem a circulação e a entrada de luz. A localização em Itamambuca aproxima o imóvel da vida cotidiana do bairro.",
+    "featured": false,
+    "code": "VT-1018",
+    "date": "2026-11-11",
+    "status": "Disponível"
+  }
+]
