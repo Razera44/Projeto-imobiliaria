@@ -44,7 +44,84 @@ export default function Info() {
         </Link>
       </section>
     );
-  const form = ["/contato", "/anuncie-seu-imovel"].includes(pathname);
+  if (pathname === "/sobre" || pathname === "/anuncie-seu-imovel") {
+    const owner = pathname === "/anuncie-seu-imovel";
+    return (
+      <section className="studio-page">
+        <div className="wrap">
+          <Breadcrumb current={owner ? d[1] : "Sobre a Razera"} />
+          <div className={owner ? "owner-spread" : "about-cover"}>
+            <div className="studio-portrait">
+              <Picture
+                id={owner ? 6 : 2}
+                alt={
+                  owner
+                    ? "Fachada de uma residência contemporânea junto ao jardim"
+                    : "Casa contemporânea entre árvores"
+                }
+                hero={!owner}
+                sizes={owner ? "(max-width:800px) 90vw, 42vw" : "90vw"}
+                loading="eager"
+                fetchPriority="high"
+              />
+              <div className="studio-caption">
+                <Eyebrow>{d[0]}</Eyebrow>
+                <h1>
+                  {owner ? (
+                    <>
+                      Anuncie <em>seu imóvel.</em>
+                    </>
+                  ) : (
+                    <>
+                      Um olhar sobre <em>o morar.</em>
+                    </>
+                  )}
+                </h1>
+                <p>
+                  {owner
+                    ? "Apresente o espaço à Razera. Conte onde ele fica e o que faz dele um lugar especial."
+                    : d[2]}
+                </p>
+              </div>
+            </div>
+            {owner && (
+              <div className="owner-form">
+                <h2>Apresentação do imóvel</h2>
+                <LeadForm key={pathname} mode="Anunciar imóvel" />
+              </div>
+            )}
+          </div>
+          {!owner && (
+            <div className="about-story">
+              <div>
+                <Eyebrow>Nossa curadoria</Eyebrow>
+                <h2>Escuta e transparência</h2>
+                <p>
+                  Começamos pela sua rotina. A planta, a entrada de luz e a
+                  relação da casa com o bairro orientam a seleção.
+                </p>
+                <Link className="text-link" to="/imoveis">
+                  Explorar imóveis <ArrowRight size={16} />
+                </Link>
+              </div>
+              <div>
+                <h2>Segurança em cada etapa</h2>
+                <p>
+                  Documentação, custos e condições fazem parte da escolha. Nossa
+                  proposta é organizar essas informações para que você possa
+                  decidir com clareza.
+                </p>
+                <Link className="text-link" to="/contato">
+                  Fale conosco <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+  const form = pathname === "/contato";
   return (
     <section className="wrap page">
       <Breadcrumb current={d[1]} />
@@ -53,42 +130,12 @@ export default function Info() {
           <Eyebrow>{d[0]}</Eyebrow>
           <h1>{d[1]}</h1>
           <p className="intro">{d[2]}</p>
-          {form && (
-            <Picture
-              id={pathname === "/contato" ? 5 : 6}
-              alt="Arquitetura residencial ilustrativa"
-            />
-          )}
+          {form && <Picture id={5} alt="Arquitetura residencial ilustrativa" />}
         </div>
         {form ? (
           <div className="form-box">
-            <LeadForm
-              key={pathname}
-              mode={pathname === "/contato" ? "Contato" : "Anunciar imóvel"}
-            />
+            <LeadForm key={pathname} mode="Contato" />
           </div>
-        ) : pathname === "/sobre" ? (
-          <>
-            <Picture
-              id={2}
-              alt="Residência de arquitetura contemporânea entre árvores"
-            />
-            <h2>Escuta e transparência</h2>
-            <p>
-              Nosso ponto de partida é entender rotinas, prioridades e o
-              contexto de cada bairro. A seleção valoriza plantas funcionais,
-              entrada de luz e a relação entre espaços internos e externos.
-            </p>
-            <h2>Segurança em cada etapa</h2>
-            <p>
-              Uma negociação exige verificar documentação, custos e condições
-              antes de assumir compromissos. O atendimento proposto organiza
-              essas informações para apoiar uma decisão consciente.
-            </p>
-            <Link className="primary" to="/contato">
-              Fale conosco <ArrowRight size={16} />
-            </Link>
-          </>
         ) : pathname === "/privacidade" ? (
           <>
             <h2>Favoritos e comparação</h2>

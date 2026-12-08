@@ -52,8 +52,12 @@ export default function LeadForm({
           Simulação concluída
         </h3>
         <p>
-          Seus dados não foram enviados nem armazenados. Nenhuma visita foi
-          confirmada.
+          Seus dados não foram enviados nem armazenados.{" "}
+          {mode === "Anunciar imóvel"
+            ? "Nenhum anúncio foi publicado."
+            : mode === "Agendar visita"
+              ? "Nenhuma visita foi confirmada."
+              : ""}
         </p>
         <button
           className="secondary"
@@ -90,6 +94,9 @@ export default function LeadForm({
       })}
     >
       <p className="notice">Formulário demonstrativo. O envio é simulado.</p>
+      {mode === "Anunciar imóvel" && (
+        <h3 className="form-section-title">Seus dados de contato</h3>
+      )}
       <label>
         Nome completo
         <input autoComplete="name" {...field("name")} />
@@ -132,23 +139,26 @@ export default function LeadForm({
         </div>
       )}
       {mode === "Anunciar imóvel" && (
-        <div className="fields">
-          <label>
-            Cidade do imóvel
-            <input {...field("city")} />
-            {err("city")}
-          </label>
-          <label>
-            Tipo de imóvel
-            <select {...field("category")}>
-              <option value="">Selecione</option>
-              {categories.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
-            {err("category")}
-          </label>
-        </div>
+        <>
+          <h3 className="form-section-title">Dados do imóvel</h3>
+          <div className="fields">
+            <label>
+              Cidade do imóvel
+              <input {...field("city")} />
+              {err("city")}
+            </label>
+            <label>
+              Tipo de imóvel
+              <select {...field("category")}>
+                <option value="">Selecione</option>
+                {categories.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+              {err("category")}
+            </label>
+          </div>
+        </>
       )}
       <label>
         Mensagem
