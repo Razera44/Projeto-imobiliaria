@@ -21,7 +21,11 @@ import { useSelection } from "../domain/store";
 import { brand } from "../domain/config";
 export function Brand() {
   return (
-    <Link className="brand" to="/" aria-label={brand.name + " — início"}>
+    <Link
+      className="brand"
+      to="/"
+      aria-label={brand.name + " " + brand.subtitle + " — início"}
+    >
       <svg aria-hidden="true" width="43" height="42" viewBox="0 0 43 42">
         <g fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M2 6 20.5 36 41 4 22 17 12 4H3l17.5 32M10 7l12 17 10-15" />
@@ -210,7 +214,7 @@ export function Card({ p }: { p: Property }) {
             {money(p.price)}
             {p.deal === "Alugar" && <small> / mês</small>}
           </strong>
-          <Link aria-label={"Ver " + p.title} to={"/imoveis/" + p.slug}>
+          <Link aria-label={"Ver imóvel " + p.title} to={"/imoveis/" + p.slug}>
             Ver imóvel <ArrowUpRight size={16} />
           </Link>
         </div>

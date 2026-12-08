@@ -40,9 +40,13 @@ export default function Home() {
   );
   const { active, previous, requested, failed } = highlight;
   const slide = slides[active];
-  function moveHighlight(step: number) {
+  const property = data?.find((p) => p.title === slide.title);
+  function selectHighlight(target: number | { step: number }) {
     setHighlight((current) => {
-      const next = (current.requested + step + slides.length) % slides.length;
+      const next =
+        typeof target === "number"
+          ? target
+          : (current.requested + target.step + slides.length) % slides.length;
       return {
         ...current,
         requested: next,
@@ -139,6 +143,29 @@ export default function Home() {
             <ArrowDown size={14} />
           </a>
           <div className="hero-caption">
+            <div
+              className="hero-thumbs"
+              role="group"
+              aria-label="Selecionar destaque"
+            >
+              {slides.map((item, i) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  aria-label={item.title}
+                  aria-pressed={active === i}
+                  onClick={() => selectHighlight(i)}
+                >
+                  <img
+                    src={`/fotos/${item.id}-144.webp`}
+                    alt=""
+                    width="72"
+                    height="48"
+                    loading="lazy"
+                  />
+                </button>
+              ))}
+            </div>
             <div className="slide-control">
               <span aria-hidden="true">
                 {String(active + 1).padStart(2, "0")}
@@ -150,14 +177,14 @@ export default function Home() {
               <button
                 type="button"
                 aria-label="Destaque anterior"
-                onClick={() => moveHighlight(-1)}
+                onClick={() => selectHighlight({ step: -1 })}
               >
                 <ChevronLeft />
               </button>
               <button
                 type="button"
                 aria-label="Próximo destaque"
-                onClick={() => moveHighlight(1)}
+                onClick={() => selectHighlight({ step: 1 })}
               >
                 <ChevronRight />
               </button>
@@ -172,6 +199,7 @@ export default function Home() {
               <small>
                 <MapPin size={12} />
                 {slide.place}
+                {property && <> · {property.area} m²</>}
               </small>
               {failed && (
                 <span className="hero-photo-error">
@@ -258,7 +286,7 @@ export default function Home() {
             {categories.map((c, i) => (
               <Link key={c} to={"/imoveis?tipo=" + encodeURIComponent(c)}>
                 <img
-                  src={"/fotos/" + [6, 5, 3, 13, 11, 8][i] + "-640.avif"}
+                  src={"/fotos/" + [6, 5, 3, 13, 11, 8][i] + "-144.webp"}
                   loading="lazy"
                   width="60"
                   height="44"

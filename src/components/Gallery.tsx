@@ -113,7 +113,13 @@ function Carousel({
             aria-pressed={i === index}
             onClick={() => api?.scrollTo(i)}
           >
-            <Picture id={id} sizes="72px" alt="" />
+            <img
+              src={`/fotos/${id}-144.webp`}
+              alt=""
+              width="72"
+              height="48"
+              loading="lazy"
+            />
           </button>
         ))}
       </div>

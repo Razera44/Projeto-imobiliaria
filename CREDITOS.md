@@ -27,4 +27,4 @@ Limites municipais de São Paulo provenientes do IBGE, em conversão GeoJSON do 
 
 ## Tipografia e ícones
 
-Inter e Cormorant Garamond são distribuídas por Fontsource sob a SIL Open Font License. As licenças originais acompanham os pacotes npm e a pasta de créditos. Os ícones de interface vêm do Lucide React, sob a licença ISC.
+Manrope e Cormorant Garamond são distribuídas por Fontsource sob a SIL Open Font License. As licenças originais acompanham os pacotes npm e a pasta de créditos. Os ícones de interface vêm do Lucide React, sob a licença ISC.

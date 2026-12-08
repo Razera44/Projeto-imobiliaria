@@ -234,3 +234,17 @@ test("22 falha e recuperação", async ({ page }) => {
   await page.getByRole("button", { name: "Tentar novamente" }).click();
   await expect(page.getByRole("article")).toHaveCount(6);
 });
+test("miniaturas selecionam o destaque com o teclado", async ({ page }) => {
+  await page.goto("/");
+  const thumb = page.getByRole("button", {
+    name: "Apartamento Lumière",
+    exact: true,
+  });
+  await thumb.focus();
+  await page.keyboard.press("Enter");
+  await expect(thumb).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".hero-caption-text")).toContainText("185 m²");
+  await expect(
+    page.locator('.hero-photo[data-layer="current"] img'),
+  ).toHaveAttribute("alt", "Apartamento Lumière");
+});
