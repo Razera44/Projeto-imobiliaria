@@ -1,5 +1,5 @@
 export const brand = {
-  name: "VÉRTICE",
+  name: "RAZERA",
   subtitle: "Negócios Imobiliários",
   email: import.meta.env.VITE_EMAIL || "",
   whatsapp: (import.meta.env.VITE_WHATSAPP || "").replace(/\D/g, ""),

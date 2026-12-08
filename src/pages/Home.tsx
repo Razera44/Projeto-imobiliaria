@@ -216,7 +216,7 @@ export default function Home() {
       <section className="wrap collection">
         <div className="section-head">
           <div>
-            <Eyebrow>Seleção Vértice</Eyebrow>
+            <Eyebrow>Seleção Razera</Eyebrow>
             <h2>Imóveis em destaque</h2>
           </div>
           <Link className="text-link" to="/imoveis">
@@ -246,7 +246,7 @@ export default function Home() {
           <Failure retry={refetch} />
         ) : (
           <>
-            <div className="cards">
+            <div className="cards editorial-cards">
               {picks.slice(offset, offset + 3).map((p, index) => (
                 <Card
                   p={p}
@@ -330,16 +330,22 @@ export default function Home() {
         </div>
       </section>
       <section className="wrap editorial">
-        <Picture id={1} alt="Ambiente de estar integrado à arquitetura" />
+        <figure className="editorial-photo">
+          <Picture
+            id={1}
+            sizes="(max-width:700px) 90vw, 48vw"
+            alt="Ambiente de estar integrado à arquitetura"
+          />
+        </figure>
         <div>
-          <Eyebrow>Sobre a Vértice</Eyebrow>
+          <Eyebrow>Sobre a Razera</Eyebrow>
           <h2>Um olhar atento a cada escolha.</h2>
           <p>
             Do primeiro contato à visita, nossa proposta é ouvir o que importa
             para você e explicar cada etapa da negociação com clareza.
           </p>
           <Link className="text-link" to="/sobre">
-            Conheça a Vértice <ArrowRight size={16} />
+            Conheça a Razera <ArrowRight size={16} />
           </Link>
         </div>
       </section>

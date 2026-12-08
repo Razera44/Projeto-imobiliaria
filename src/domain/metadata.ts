@@ -3,7 +3,7 @@ import type { Property } from "./model";
 const pageCopy: Record<string, [title: string, description: string]> = {
   "/": [
     "Imóveis de arquitetura singular",
-    "Explore a curadoria Vértice de casas, apartamentos e coberturas.",
+    "Explore a curadoria Razera de casas, apartamentos e coberturas.",
   ],
   "/imoveis": [
     "Catálogo de imóveis",
@@ -27,20 +27,20 @@ const pageCopy: Record<string, [title: string, description: string]> = {
   ],
   "/anuncie-seu-imovel": [
     "Anuncie seu imóvel",
-    "Apresente seu imóvel à curadoria Vértice.",
+    "Apresente seu imóvel à curadoria Razera.",
   ],
   "/sobre": [
     "Um olhar sobre o morar",
-    "Conheça a proposta de curadoria imobiliária da Vértice.",
+    "Conheça a proposta de curadoria imobiliária da Razera.",
   ],
-  "/contato": ["Fale conosco", "Encontre os canais de atendimento da Vértice."],
+  "/contato": ["Fale conosco", "Encontre os canais de atendimento da Razera."],
   "/termos": [
     "Termos de uso",
-    "Consulte as condições de uso do catálogo Vértice.",
+    "Consulte as condições de uso do catálogo Razera.",
   ],
   "/privacidade": [
     "Política de privacidade",
-    "Entenda como a Vértice trata os dados de navegação e formulário.",
+    "Entenda como a Razera trata os dados de navegação e formulário.",
   ],
 };
 
@@ -59,7 +59,7 @@ export function getPageMetadata(
   const description =
     property?.description ??
     copy?.[1] ??
-    "Consulte o catálogo Vértice para encontrar outros imóveis.";
+    "Consulte o catálogo Razera para encontrar outros imóveis.";
   const title = name + " | " + brand.name;
   const image = origin + "/fotos/" + (property?.images[0] ?? 2) + "-1200.webp";
   const index =

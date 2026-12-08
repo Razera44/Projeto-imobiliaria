@@ -77,7 +77,7 @@ export default function Catalog() {
   return (
     <section className="wrap page">
       <Breadcrumb current={title} />
-      <Eyebrow>Seleção Vértice</Eyebrow>
+      <Eyebrow>Seleção Razera</Eyebrow>
       <h1>{title}</h1>
       <div className="toolbar">
         <button
@@ -187,9 +187,24 @@ export default function Catalog() {
         </Suspense>
       ) : (
         <>
-          <div className={"cards " + (view === "lista" ? "list" : "")}>
-            {items.slice((page - 1) * 6, page * 6).map((p) => (
-              <Card p={p} key={p.slug} />
+          <h2 className="sr-only">Resultados da busca</h2>
+          <div
+            className={
+              "cards " + (view === "lista" ? "list" : "editorial-cards")
+            }
+          >
+            {items.slice((page - 1) * 6, page * 6).map((p, index) => (
+              <Card
+                p={p}
+                key={p.slug}
+                sizes={
+                  view === "lista"
+                    ? undefined
+                    : index === 0
+                      ? "(max-width:700px) 90vw, min(51vw, 864px)"
+                      : "(max-width:700px) 90vw, min(44vw, 740px)"
+                }
+              />
             ))}
           </div>
           {pages > 1 && (

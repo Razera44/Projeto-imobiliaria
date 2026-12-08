@@ -15,7 +15,7 @@ const info: Record<string, [string, string, string]> = {
     "Apresente seu imóvel à nossa curadoria. Comece pela localização, tipologia e pelos detalhes do espaço.",
   ],
   "/sobre": [
-    "A Vértice",
+    "A Razera",
     "Um olhar sobre o morar",
     "Cada imóvel reúne escolhas de arquitetura, relações com o entorno e possibilidades de vida. Nossa curadoria parte desse encontro.",
   ],

@@ -81,5 +81,5 @@ const server = http.createServer(async (req, res) => {
   }
 });
 server.listen(Number(process.env.PORT || 3000), "0.0.0.0", () =>
-  console.log("Vértice disponível na porta", server.address().port),
+  console.log("Razera disponível na porta", server.address().port),
 );

@@ -21,19 +21,18 @@ import { useSelection } from "../domain/store";
 import { brand } from "../domain/config";
 export function Brand() {
   return (
-    <Link
-      className="brand"
-      to="/"
-      aria-label={brand.name + " " + brand.subtitle + " — início"}
-    >
-      <svg aria-hidden="true" width="43" height="42" viewBox="0 0 43 42">
-        <g fill="none" stroke="currentColor" strokeWidth="1.6">
-          <path d="M2 6 20.5 36 41 4 22 17 12 4H3l17.5 32M10 7l12 17 10-15" />
-        </g>
-      </svg>
+    <Link className="brand" to="/">
+      <img
+        className="brand-mark"
+        src="/monograma-r.svg"
+        width="44"
+        height="44"
+        alt=""
+      />
       <span>
         {brand.name}
         <small>{brand.subtitle}</small>
+        <span className="sr-only"> — início</span>
       </span>
     </Link>
   );

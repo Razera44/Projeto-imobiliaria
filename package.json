@@ -1,7 +1,7 @@
 {
-  "name": "vertice-imoveis",
+  "name": "razera-imoveis",
   "version": "1.0.0",
-  "description": "Vértice — plataforma demonstrativa de curadoria imobiliária",
+  "description": "Razera — plataforma demonstrativa de curadoria imobiliária",
   "main": "index.js",
   "directories": {
     "test": "tests"
