@@ -6,16 +6,14 @@ import "./fonts.css";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "./style.css";
-import { propertyDTO } from "./domain/model";
+import { catalogDTO } from "./domain/model";
 import App from "./App";
 const client = new QueryClient();
 const root = document.getElementById("root")!;
 const seed = document.getElementById("initial-catalog");
 if (seed) {
   try {
-    const parsed = propertyDTO
-      .array()
-      .safeParse(JSON.parse(seed.textContent || "[]"));
+    const parsed = catalogDTO.safeParse(JSON.parse(seed.textContent || "[]"));
     if (parsed.success) client.setQueryData(["properties"], parsed.data);
   } catch {
     seed.remove();

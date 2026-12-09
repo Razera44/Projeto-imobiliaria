@@ -1,10 +1,19 @@
 import { useState, useEffect, useMemo, lazy, Suspense } from "react";
 import { useLocation, useSearchParams, Link } from "react-router-dom";
-import { Grid2X2, List, Map, SlidersHorizontal, X } from "lucide-react";
+import {
+  Grid2X2,
+  List,
+  Map,
+  SlidersHorizontal,
+  Heart,
+  ArrowUpRight,
+  X,
+} from "lucide-react";
 import { useProperties } from "../domain/repository";
 import { catalogSorts, normalizeCatalogQuery, search } from "../domain/search";
 import {
   Card,
+  Picture,
   Empty,
   Failure,
   Loading,
@@ -19,7 +28,8 @@ export default function Catalog() {
     [params, setUrl] = useSearchParams(),
     [open, setOpen] = useState(false);
   const favorites = useSelection((s) => s.favorites),
-    query = useProperties();
+    emptySelection = pathname === "/favoritos" && favorites.length === 0,
+    query = useProperties(!emptySelection);
   const fixed =
       pathname === "/comprar"
         ? "Comprar"
@@ -74,6 +84,32 @@ export default function Catalog() {
     else n.delete(k);
     setUrl(n);
   };
+  if (emptySelection)
+    return (
+      <section className="wrap page favorites-page">
+        <Breadcrumb current={title} />
+        <h1>{title}</h1>
+        <div className="saved-intro">
+          <div className="saved-copy">
+            <Heart size={26} strokeWidth={1.2} aria-hidden="true" />
+            <h2>Você ainda não salvou imóveis</h2>
+            <p>
+              Toque no coração de um imóvel para guardá-lo aqui e voltar a ele
+              quando quiser.
+            </p>
+            <Link className="primary" to="/imoveis">
+              Explorar imóveis <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <Picture
+            id={1}
+            sizes="(max-width:700px) 90vw, 46vw"
+            alt=""
+            loading="eager"
+          />
+        </div>
+      </section>
+    );
   return (
     <section className="wrap page">
       <Breadcrumb current={title} />

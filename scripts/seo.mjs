@@ -46,6 +46,24 @@ const pages = routes.map((route) => [
   getPageMetadata(route, base, indexable, listings.get(route)),
 ]);
 
+const manifest = JSON.parse(
+  await fs.readFile("dist/.vite/manifest.json", "utf8"),
+);
+function routePreload(route) {
+  if (route === "/") return "";
+  const page = listings.has(route)
+    ? "Detail"
+    : route === "/comparar"
+      ? "Comparison"
+      : ["/imoveis", "/comprar", "/alugar", "/favoritos"].includes(route)
+        ? "Catalog"
+        : "Info";
+  const entry = manifest["src/pages/" + page + ".tsx"];
+  return (
+    '<link rel="modulepreload" crossorigin href="/' + esc(entry.file) + '">'
+  );
+}
+
 function renderHtml(route, metadata) {
   const tags = Object.entries(metadata.tags)
     .filter(([name]) => name !== "description")
@@ -74,6 +92,7 @@ function renderHtml(route, metadata) {
     .replace(
       "</head>",
       () =>
+        routePreload(route) +
         tags +
         canonical +
         `<script type="application/ld+json">${structured}</script></head>`,

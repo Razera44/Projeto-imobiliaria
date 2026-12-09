@@ -47,7 +47,7 @@ export default function Info() {
   if (pathname === "/sobre" || pathname === "/anuncie-seu-imovel") {
     const owner = pathname === "/anuncie-seu-imovel";
     return (
-      <section className="studio-page">
+      <section className={owner ? "studio-page" : "studio-page about-page"}>
         <div className="wrap">
           <Breadcrumb current={owner ? d[1] : "Sobre a Razera"} />
           <div className={owner ? "owner-spread" : "about-cover"}>

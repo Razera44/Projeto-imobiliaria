@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { z } from "zod";
-import { propertyDTO, type Property } from "./model";
+import { catalogDTO, type Property } from "./model";
 export interface PropertyRepository {
   list(signal: AbortSignal): Promise<Property[]>;
 }
@@ -9,7 +8,7 @@ export class HttpRepository implements PropertyRepository {
   async list(signal: AbortSignal) {
     const res = await fetch(this.url, { signal });
     if (!res.ok) throw Error("Falha ao carregar catálogo");
-    return z.array(propertyDTO).parse(await res.json());
+    return catalogDTO.parse(await res.json());
   }
 }
 export class DemoRepository extends HttpRepository {
@@ -31,8 +30,9 @@ export class DemoRepository extends HttpRepository {
 const repository = import.meta.env.VITE_PROPERTIES_URL
   ? new HttpRepository(import.meta.env.VITE_PROPERTIES_URL)
   : new DemoRepository();
-export const useProperties = () =>
+export const useProperties = (enabled = true) =>
   useQuery({
+    enabled,
     queryKey: ["properties"],
     queryFn: ({ signal }) => repository.list(signal),
     staleTime: 300000,
